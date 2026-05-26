@@ -1,0 +1,94 @@
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# .NET / NuGet
+*.nupkg
+*.snupkg
+packages/
+project.assets.json
+project.nuget.cache
+*.nuget.g.props
+*.nuget.g.targets
+
+# MAUI generated files
+**/Platforms/Android/Resources/values/styles.xml
+**/Platforms/Android/Resources/values/colors.xml
+**/Platforms/Android/Resources/drawable/
+**/Platforms/Android/Resources/mipmap-*/
+**/Platforms/Android/obj/
+**/Platforms/iOS/obj/
+**/Platforms/MacCatalyst/obj/
+**/Platforms/Windows/obj/
+
+# Android build artifacts
+*.apk
+*.aab
+*.aar
+*.keystore
+*.jks
+*.idsig
+*.ap_
+*.dex
+
+# iOS / Mac build artifacts
+*.ipa
+*.xcarchive
+*.dSYM/
+*.mobileprovision
+*.provisionprofile
+
+# Windows app packages
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.appinstaller
+AppPackages/
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Secrets / local config
+appsettings.Development.json
+local.settings.json
+.env
+.env.*
+secrets.json
+
+# Publish output
+publish/
+artifacts/
