@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.DealConfirmedPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Deal Initiated"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="22">
+
+            <!-- Success Icon -->
+            <Border
+                WidthRequest="96"
+                HeightRequest="96"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsSuccessGreen}"
+                StrokeThickness="2"
+                HorizontalOptions="Center">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="48" />
+                </Border.StrokeShape>
+
+                <Label
+                    Text="✓"
+                    FontSize="46"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    TextColor="{StaticResource VsSuccessGreen}" />
+            </Border>
+
+            <!-- Title -->
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="Deal Initiated!"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource VsTextPrimary}" />
+
+                <Label
+                    Text="{Binding DealSummary}"
+                    Style="{StaticResource VsBodyText}"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- Talent Card -->
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="72,*,Auto" ColumnSpacing="14">
+
+                    <Border
+                        Grid.Column="0"
+                        WidthRequest="64"
+                        HeightRequest="64"
+                        BackgroundColor="{StaticResource VsNeutralGray}"
+                        StrokeThickness="0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+
+                        <Label
+                            Text="VS"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsSuccessGreen}" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label
+                            Text="{Binding Talent.Name}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsTextPrimary}" />
+
+                        <Label
+                            Text="{Binding Talent.CampaignName}"
+                            Style="{StaticResource VsMutedText}" />
+
+                        <Label
+                            Text="Cooperation started"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsSuccessGreen}" />
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="2"
+                        Text="{Binding ApprovalText}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        TextColor="{StaticResource VsSuccessGreen}" />
+
+                </Grid>
+            </Border>
+
+            <!-- Next Steps -->
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Next Steps"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="12">
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="✓"
+                            TextColor="{StaticResource VsSuccessGreen}"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="Contract sent to legal"
+                            Style="{StaticResource VsBodyText}" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="•"
+                            TextColor="{StaticResource VsPrimaryBlue}"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Kickoff scheduled: 22 May 2026"
+                            Style="{StaticResource VsBodyText}" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Text="•"
+                            TextColor="{StaticResource VsPrimaryBlue}"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Text="Brief shared with selected talent"
+                            Style="{StaticResource VsBodyText}" />
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Action -->
+            <Button
+                Text="Back to Scout Pool"
+                Command="{Binding BackToPoolCommand}"
+                Style="{StaticResource VsSuccessButton}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

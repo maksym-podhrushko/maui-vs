@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.InputFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    Title="New Request"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Talent Information -->
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Talent Information" Style="{StaticResource VsSectionTitle}" />
+
+                    <Label Text="Talent Name *" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. DJ Nova"
+                        Text="{Binding TalentName}"
+                        Style="{StaticResource VsEntry}" />
+
+                    <Label Text="Category *" Style="{StaticResource VsMutedText}" />
+                    <Picker
+                        Title="Select category"
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding Category}"
+                        Style="{StaticResource VsPicker}" />
+
+                    <Label Text="Location" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. Zurich, Switzerland"
+                        Text="{Binding Location}"
+                        Style="{StaticResource VsEntry}" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox IsChecked="{Binding IsVerified}" Color="{StaticResource VsSuccessGreen}" />
+                        <Label Text="Verified account" Style="{StaticResource VsBodyText}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Campaign Information -->
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Campaign Information" Style="{StaticResource VsSectionTitle}" />
+
+                    <Label Text="Campaign Name *" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. Summer 2026"
+                        Text="{Binding CampaignName}"
+                        Style="{StaticResource VsEntry}" />
+
+                    <Label Text="Target Group" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. 18–35 urban audience"
+                        Text="{Binding TargetGroup}"
+                        Style="{StaticResource VsEntry}" />
+
+                    <Label Text="Budget (CHF) *" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. 5000"
+                        Text="{Binding BudgetText}"
+                        Keyboard="Numeric"
+                        Style="{StaticResource VsEntry}" />
+
+                    <Label Text="Deadline *" Style="{StaticResource VsMutedText}" />
+                    <DatePicker
+                        Date="{Binding Deadline}"
+                        MinimumDate="{x:Static sys:DateTime.Today}"
+                        Format="dd.MM.yyyy"
+                        TextColor="{StaticResource VsTextPrimary}"
+                        BackgroundColor="{StaticResource VsNeutralGray}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Metrics -->
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Metrics" Style="{StaticResource VsSectionTitle}" />
+
+                    <Label Text="Followers" Style="{StaticResource VsMutedText}" />
+                    <Entry
+                        Placeholder="e.g. 120000"
+                        Text="{Binding Followers}"
+                        Keyboard="Numeric"
+                        Style="{StaticResource VsEntry}" />
+
+                    <Label Style="{StaticResource VsMutedText}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Engagement Rate: " />
+                                <Span Text="{Binding EngagementRate, StringFormat='{0:F1}%'}" TextColor="{StaticResource VsSuccessGreen}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Slider
+                        Minimum="0"
+                        Maximum="100"
+                        Value="{Binding EngagementRate}"
+                        ThumbColor="{StaticResource VsPrimaryBlue}"
+                        MinimumTrackColor="{StaticResource VsPrimaryBlue}"
+                        MaximumTrackColor="{StaticResource VsCardBorder}" />
+
+                    <Label Text="Brand Alignment" Style="{StaticResource VsMutedText}" />
+                    <Editor
+                        Placeholder="Describe brand alignment..."
+                        Text="{Binding BrandAlignment}"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80"
+                        Style="{StaticResource VsEditor}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Comment -->
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Comment *" Style="{StaticResource VsSectionTitle}" />
+                    <Label Text="Minimum 10 characters" Style="{StaticResource VsMutedText}" />
+                    <Editor
+                        Placeholder="Your assessment of this talent request..."
+                        Text="{Binding Comment}"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="100"
+                        Style="{StaticResource VsEditor}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Actions -->
+            <Button
+                Text="Submit Request"
+                Command="{Binding SubmitCommand}"
+                Style="{StaticResource VsSuccessButton}" />
+
+            <Button
+                Text="Reset Form"
+                Command="{Binding ResetCommand}"
+                Style="{StaticResource VsDangerButton}" />
+
+            <BoxView HeightRequest="20" Color="Transparent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

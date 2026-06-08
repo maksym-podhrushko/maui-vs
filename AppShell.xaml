@@ -3,14 +3,40 @@
     x:Class="vote_and_scout.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:vote_and_scout"
-    Shell.FlyoutBehavior="Disabled"
-    BackgroundColor="{StaticResource DeepBlack}"
-    Title="vote_and_scout">
+    xmlns:views="clr-namespace:vote_and_scout.Views"
+    Shell.BackgroundColor="{StaticResource VsDeepBlack}"
+    Shell.ForegroundColor="{StaticResource VsTextPrimary}"
+    Shell.TitleColor="{StaticResource VsTextPrimary}"
+    Shell.FlyoutBackgroundColor="{StaticResource VsDeepBlack}"
+    Shell.NavBarHasShadow="False"
+    FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="Scout Pool">
+        <ShellContent
+            Title="Scout Pool"
+            Route="ScoutPoolPage"
+            ContentTemplate="{DataTemplate views:ScoutPoolPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Info">
+        <ShellContent
+            Title="Info"
+            Route="InfoPage"
+            ContentTemplate="{DataTemplate views:InfoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="FAQ">
+        <ShellContent
+            Title="FAQ"
+            Route="FaqPage"
+            ContentTemplate="{DataTemplate views:FaqPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="New Request">
+        <ShellContent
+            Title="New Request"
+            Route="InputFormPage"
+            ContentTemplate="{DataTemplate views:InputFormPage}" />
+    </FlyoutItem>
 
 </Shell>

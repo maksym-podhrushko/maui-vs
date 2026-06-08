@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.AnalysisPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Analysis"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="Analysis"
+                    Style="{StaticResource VsPageTitle}" />
+
+                <Label
+                    Text="Team voting results and campaign readiness."
+                    Style="{StaticResource VsBodyText}" />
+            </VerticalStackLayout>
+
+            <!-- Summary Stats -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                <Border Grid.Column="0" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Reviewed" Style="{StaticResource VsMutedText}" />
+                        <Label
+                            Text="{Binding ReviewedCount}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsPrimaryBlue}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Scouted" Style="{StaticResource VsMutedText}" />
+                        <Label
+                            Text="{Binding ScoutedCount}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsSuccessGreen}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Approval" Style="{StaticResource VsMutedText}" />
+                        <Label
+                            Text="{Binding AverageApprovalText}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsTextPrimary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Selected Talent Result -->
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Current Candidate"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="56"
+                            HeightRequest="56"
+                            BackgroundColor="{StaticResource VsNeutralGray}"
+                            StrokeThickness="0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+
+                            <Label
+                                Text="VS"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                Text="{Binding SelectedTalent.Name}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource VsTextPrimary}" />
+
+                            <Label
+                                Text="{Binding SelectedTalent.CampaignName}"
+                                Style="{StaticResource VsMutedText}" />
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            Text="{Binding SelectedApprovalText}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource VsSuccessGreen}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                    <ProgressBar
+                        Progress="{Binding SelectedApprovalProgress}"
+                        Style="{StaticResource VsProgressBar}" />
+
+                    <Label
+                        Text="{Binding DecisionStatus}"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsSuccessGreen}" />
+
+                    <Label
+                        Text="{Binding SelectedVoteBreakdown}"
+                        Style="{StaticResource VsBodyText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ranking -->
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Top Candidates"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <CollectionView ItemsSource="{Binding RankedTalents}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Margin="0,0,0,10"
+                                    Padding="12"
+                                    BackgroundColor="{StaticResource VsNeutralGray}">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16" />
+                                    </Border.StrokeShape>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                                        <VerticalStackLayout Spacing="3">
+                                            <Label
+                                                Text="{Binding Name}"
+                                                FontAttributes="Bold"
+                                                TextColor="{StaticResource VsTextPrimary}" />
+
+                                            <Label
+                                                Text="{Binding Category}"
+                                                Style="{StaticResource VsMutedText}" />
+
+                                            <Label
+                                                Text="{Binding BudgetText}"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                TextColor="{StaticResource VsSuccessGreen}" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3" HorizontalOptions="End">
+                                            <Label
+                                                Text="{Binding ApprovalPercentage, StringFormat='{}{0}%'}"
+                                                FontAttributes="Bold"
+                                                TextColor="{StaticResource VsTextPrimary}"
+                                                HorizontalTextAlignment="End" />
+
+                                            <Label
+                                                Text="{Binding MatchScore, StringFormat='Match {0}%'}"
+                                                Style="{StaticResource VsMutedText}"
+                                                HorizontalTextAlignment="End" />
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Grid.Column="0"
+                    Text="Back to Pool"
+                    Command="{Binding BackToPoolCommand}"
+                    Style="{StaticResource VsDangerButton}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Continue"
+                    Command="{Binding ContinueCommand}"
+                    Style="{StaticResource VsSuccessButton}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

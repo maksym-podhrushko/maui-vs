@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.FaqPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="FAQ"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="FAQ / Help"
+                    Style="{StaticResource VsPageTitle}" />
+
+                <Label
+                    Text="Quick help for using VS – Vote &amp; Scout."
+                    Style="{StaticResource VsBodyText}" />
+            </VerticalStackLayout>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="What does Scout mean?"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="Scout means that you support the talent request and think the cooperation should move forward."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="What does Pass mean?"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="Pass means that the request does not fit the campaign, budget, brand, or current team direction."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="When is a deal initiated?"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="A deal is initiated when the approval percentage reaches the required majority. In this prototype, the threshold is 80%."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="What is the Analysis page for?"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="The Analysis page summarizes team votes, approval percentage, and candidate rankings so project leaders can make faster decisions."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="What should I do if data is missing?"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="If budget, deadline, or campaign details are missing, the request should not be confirmed until the missing information is corrected."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

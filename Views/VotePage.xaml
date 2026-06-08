@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.VotePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Cast Your Vote"
+    Style="{StaticResource VsContentPage}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label
+                Text="Cast Your Vote"
+                Style="{StaticResource VsPageTitle}" />
+
+            <Label
+                Text="Review your decision before submitting."
+                Style="{StaticResource VsBodyText}" />
+        </VerticalStackLayout>
+
+        <Border
+            Grid.Row="1"
+            Padding="20"
+            BackgroundColor="{StaticResource VsCardSurface}"
+            Stroke="{StaticResource VsCardBorder}"
+            StrokeThickness="1"
+            VerticalOptions="Center">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="18" HorizontalOptions="Center">
+
+                <Border
+                    WidthRequest="120"
+                    HeightRequest="120"
+                    BackgroundColor="{StaticResource VsNeutralGray}"
+                    StrokeThickness="0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+
+                    <Label
+                        Text="VS"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource VsSuccessGreen}" />
+                </Border>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="{Binding Talent.Name}"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsTextPrimary}" />
+
+                    <Label
+                        Text="{Binding Talent.Category}"
+                        Style="{StaticResource VsBodyText}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border Grid.Column="0" Padding="12" BackgroundColor="{StaticResource VsNeutralGray}">
+                        <VerticalStackLayout>
+                            <Label Text="Match" Style="{StaticResource VsMutedText}" />
+                            <Label
+                                Text="{Binding Talent.MatchScore, StringFormat='{}{0}%'}"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Padding="12" BackgroundColor="{StaticResource VsNeutralGray}">
+                        <VerticalStackLayout>
+                            <Label Text="Budget" Style="{StaticResource VsMutedText}" />
+                            <Label
+                                Text="{Binding Talent.BudgetText}"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                TextColor="{StaticResource VsTextPrimary}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="{Binding VoteTitle}"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsTextPrimary}" />
+
+                    <Label
+                        Text="{Binding VoteDescription}"
+                        Style="{StaticResource VsBodyText}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button
+                Grid.Column="0"
+                Text="Cancel"
+                Command="{Binding CancelCommand}"
+                Style="{StaticResource VsDangerButton}" />
+
+            <Button
+                Grid.Column="1"
+                Text="{Binding ConfirmButtonText}"
+                Command="{Binding ConfirmVoteCommand}"
+                Style="{StaticResource VsSuccessButton}" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

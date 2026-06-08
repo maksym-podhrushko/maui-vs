@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.ScoutPoolPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Scout Pool"
+    Style="{StaticResource VsContentPage}">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="18">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label
+                Text="Scout Pool"
+                Style="{StaticResource VsPageTitle}" />
+
+            <Label
+                Text="Swiss Studios · Summer '26"
+                Style="{StaticResource VsBodyText}" />
+            
+        </VerticalStackLayout>
+
+        <!-- Filter Buttons -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button
+                Grid.Column="0"
+                Text="All"
+                Command="{Binding ShowAllCommand}"
+                Style="{StaticResource VsPrimaryButton}"
+                HeightRequest="42" />
+
+            <Button
+                Grid.Column="1"
+                Text="Pending"
+                Command="{Binding ShowPendingCommand}"
+                Style="{StaticResource VsPrimaryButton}"
+                HeightRequest="42" />
+
+            <Button
+                Grid.Column="2"
+                Text="Scouted"
+                Command="{Binding ShowScoutedCommand}"
+                Style="{StaticResource VsPrimaryButton}"
+                HeightRequest="42" />
+        </Grid>
+
+        <!-- Talent List -->
+        <CollectionView
+            x:Name="TalentCollection"
+            Grid.Row="2"
+            ItemsSource="{Binding TalentRequests}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="14"
+                        BackgroundColor="{StaticResource VsCardSurface}"
+                        Stroke="{StaticResource VsCardBorder}"
+                        StrokeThickness="1">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BindingContext.OpenDetailsCommand, Source={x:Reference TalentCollection}}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+
+                            <!-- Avatar placeholder -->
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="56"
+                                HeightRequest="56"
+                                BackgroundColor="{StaticResource VsNeutralGray}"
+                                StrokeThickness="0">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+
+                                <Label
+                                    Text="VS"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource VsSuccessGreen}" />
+                            </Border>
+
+                            <!-- Main Info -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        TextColor="{StaticResource VsTextPrimary}" />
+
+                                    <Label
+                                        Text="NEW"
+                                        IsVisible="{Binding IsNew}"
+                                        FontSize="10"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource VsDeepBlack}"
+                                        BackgroundColor="{StaticResource VsSuccessGreen}"
+                                        Padding="6,2" />
+                                </HorizontalStackLayout>
+
+                                <Label
+                                    Text="{Binding Category}"
+                                    Style="{StaticResource VsMutedText}" />
+
+                                <Label
+                                    Text="{Binding FollowersText, StringFormat='{}{0} followers'}"
+                                    Style="{StaticResource VsMutedText}" />
+                            </VerticalStackLayout>
+
+                            <!-- Score / Budget -->
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="4"
+                                HorizontalOptions="End">
+
+                                <Label
+                                    Text="{Binding MatchScore, StringFormat='{}{0}%'}"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource VsTextPrimary}"
+                                    HorizontalTextAlignment="End" />
+
+                                <Label
+                                    Text="{Binding BudgetText}"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    TextColor="{StaticResource VsSuccessGreen}"
+                                    HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

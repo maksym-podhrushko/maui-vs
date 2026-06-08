@@ -1,17 +1,83 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="vote_and_scout.Views.InfoPage"
-             BackgroundColor="{StaticResource DeepBlack}"
-             Title="About Swiss Studios">
+<ContentPage
+    x:Class="vote_and_scout.Views.InfoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Info"
+    Style="{StaticResource VsContentPage}">
+
     <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="16">
-            <Label Text="Swiss Studios" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
-            <Label Text="Swiss Studios is a student organization at EPFL dedicated to fostering creativity and innovation in the field of software development. We provide a platform for students to collaborate on projects, share knowledge, and develop their skills in a supportive and inclusive environment." TextColor="{StaticResource TextGray}" />
-            <Label Text="Our Mission" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
-            <Label Text="Our mission is to empower students to become proficient software developers by providing them with opportunities to work on real-world projects, learn from industry professionals, and connect with like-minded peers. We aim to create a vibrant community where students can grow both personally and professionally." TextColor="{StaticResource TextGray}" />
-            <Label Text="Join Us" ></Label>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="VS - Vote &amp; Scout"
+                       Style="{StaticResource VsPageTitle}"/>
+                <Label
+                    Text="Internal decision platform for Swiss Studios"
+                    Style="{StaticResource VsBodyText}" />
+            </VerticalStackLayout>
+
+            <Border Padding="18" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="About the app"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="VS – Vote &amp; Scout helps Swiss Studios review incoming talent requests, vote as a team, analyse approval results, and start cooperation workflows when a majority is reached."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Main workflow"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label Text="1. Scout Pool – browse incoming requests" Style="{StaticResource VsBodyText}" />
+                    <Label Text="2. Request Details – review talent data" Style="{StaticResource VsBodyText}" />
+                    <Label Text="3. Cast Vote – pass or scout a talent" Style="{StaticResource VsBodyText}" />
+                    <Label Text="4. Analysis – check team approval" Style="{StaticResource VsBodyText}" />
+                    <Label Text="5. Deal Initiated – start cooperation" Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Design concept"
+                        Style="{StaticResource VsSectionTitle}" />
+
+                    <Label
+                        Text="The app uses a dark mobile-first interface with blue navigation, green success actions, and coral warning actions. This matches the Swiss Studios brand and supports quick mobile decisions."
+                        Style="{StaticResource VsBodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
-
+    
 </ContentPage>

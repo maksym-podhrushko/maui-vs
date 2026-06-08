@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.ErrorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Error"
+    Style="{StaticResource VsContentPage}">
+
+    <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center">
+
+        <Label
+            Text="✕"
+            FontSize="64"
+            HorizontalTextAlignment="Center"
+            TextColor="{StaticResource VsWarningCoral}" />
+
+        <Label
+            Text="{Binding ErrorTitle}"
+            FontSize="28"
+            FontAttributes="Bold"
+            HorizontalTextAlignment="Center"
+            TextColor="{StaticResource VsWarningCoral}" />
+
+        <Label
+            Text="{Binding Message}"
+            Style="{StaticResource VsBodyText}"
+            HorizontalTextAlignment="Center" />
+
+        <Button
+            Text="Go Back"
+            Clicked="BackClicked"
+            Style="{StaticResource VsDangerButton}" />
+
+    </VerticalStackLayout>
+</ContentPage>

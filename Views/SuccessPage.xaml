@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.SuccessPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Success"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="24" VerticalOptions="Center">
+
+            <Border
+                Padding="32"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- Icon -->
+                    <Label
+                        Text="✓"
+                        FontSize="72"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsSuccessGreen}" />
+
+                    <!-- Title -->
+                    <Label
+                        Text="{Binding SuccessTitle}"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsSuccessGreen}" />
+
+                    <!-- Message -->
+                    <Label
+                        Text="{Binding Message}"
+                        Style="{StaticResource VsBodyText}"
+                        HorizontalTextAlignment="Center" />
+
+                    <!-- Separator -->
+                    <BoxView HeightRequest="1" Color="{StaticResource VsCardBorder}" />
+
+                    <!-- Back button -->
+                    <Button
+                        Text="Back to Scout Pool"
+                        Clicked="BackToPoolClicked"
+                        Style="{StaticResource VsSuccessButton}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
