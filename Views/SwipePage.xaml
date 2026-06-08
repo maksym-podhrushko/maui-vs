@@ -8,6 +8,31 @@
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="16,8,16,16" RowSpacing="12">
 
+        <!-- Vote feedback toast (spans full grid, shown briefly after each vote) -->
+        <Border
+            x:Name="VoteToast"
+            Grid.RowSpan="3"
+            Padding="20,12"
+            BackgroundColor="{StaticResource VsCardSurface}"
+            Stroke="{StaticResource VsCardBorder}"
+            StrokeThickness="1"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            Margin="0,0,0,100"
+            Opacity="0"
+            ZIndex="10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <Label
+                x:Name="VoteToastLabel"
+                Text="{Binding LastVoteFeedback}"
+                FontAttributes="Bold"
+                FontSize="14"
+                TextColor="{StaticResource VsSuccessGreen}"
+                HorizontalTextAlignment="Center" />
+        </Border>
+
         <!-- Header -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
 
@@ -226,7 +251,7 @@
             <Button
                 Grid.Column="0"
                 Text="✕  Pass"
-                Command="{Binding PassCommand}"
+                Clicked="OnPassClicked"
                 Style="{StaticResource VsDangerButton}"
                 FontSize="16"
                 HeightRequest="54" />
@@ -256,7 +281,7 @@
             <Button
                 Grid.Column="2"
                 Text="Scout  ✓"
-                Command="{Binding ScoutCommand}"
+                Clicked="OnScoutClicked"
                 Style="{StaticResource VsSuccessButton}"
                 FontSize="16"
                 HeightRequest="54" />

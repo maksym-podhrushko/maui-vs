@@ -16,8 +16,8 @@ public partial class VotePage : ContentPage
         this.Opacity = 0;
         this.TranslationY = 30;
         await Task.WhenAll(
-            this.FadeTo(1, 350),
-            this.TranslateTo(0, 0, 350, Easing.CubicOut)
+            this.FadeToAsync(1, 350),
+            this.TranslateToAsync(0, 0, 350, Easing.CubicOut)
         );
     }
 }

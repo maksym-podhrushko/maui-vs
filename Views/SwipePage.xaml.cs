@@ -41,19 +41,21 @@ public partial class SwipePage : ContentPage
                 PassBadge.Opacity = e.TotalX < -20 ? Math.Min(1.0, Math.Abs(e.TotalX) / SwipeThreshold) : 0;
                 break;
 
-            case GestureStatus.Ended:
+            case GestureStatus.Completed:
                 if (e.TotalX > SwipeThreshold)
                 {
                     // Fly out right → Scout
-                    await TalentCard.TranslateTo(500, e.TotalY * 0.5, 220, Easing.CubicIn);
+                    await TalentCard.TranslateToAsync(500, e.TotalY * 0.5, 220, Easing.CubicIn);
                     vm.ScoutCommand.Execute(null);
-                    // OnAppearing resets visual state when returning
+                    await ShowToastAsync(isScout: true);
+                    await ResetCardAsync();
                 }
                 else if (e.TotalX < -SwipeThreshold)
                 {
                     // Fly out left → Pass
-                    await TalentCard.TranslateTo(-500, e.TotalY * 0.5, 220, Easing.CubicIn);
+                    await TalentCard.TranslateToAsync(-500, e.TotalY * 0.5, 220, Easing.CubicIn);
                     vm.PassCommand.Execute(null);
+                    await ShowToastAsync(isScout: false);
                     await ResetCardAsync();
                 }
                 else if (Math.Abs(e.TotalX) < 10 && Math.Abs(e.TotalY) < 10)
@@ -71,11 +73,21 @@ public partial class SwipePage : ContentPage
         }
     }
 
+    private async Task ShowToastAsync(bool isScout)
+    {
+        VoteToastLabel.TextColor = isScout
+            ? Color.FromArgb("#00D084")
+            : Color.FromArgb("#FF6B6B");
+        await VoteToast.FadeToAsync(1, 150);
+        await Task.Delay(900);
+        await VoteToast.FadeToAsync(0, 300);
+    }
+
     private async Task SnapBackAsync()
     {
         await Task.WhenAll(
-            TalentCard.TranslateTo(0, 0, 200, Easing.SpringOut),
-            TalentCard.RotateTo(0, 200)
+            TalentCard.TranslateToAsync(0, 0, 200, Easing.SpringOut),
+            TalentCard.RotateToAsync(0, 200)
         );
         ScoutBadge.Opacity = 0;
         PassBadge.Opacity = 0;
@@ -89,6 +101,23 @@ public partial class SwipePage : ContentPage
         ScoutBadge.Opacity = 0;
         PassBadge.Opacity = 0;
         TalentCard.Opacity = 0;
-        await TalentCard.FadeTo(1, 250);
+        await TalentCard.FadeToAsync(1, 250);
     }
-}
+
+    private async void OnPassClicked(object sender, EventArgs e)
+    {
+        var vm = (SwipeViewModel)BindingContext;
+        await TalentCard.TranslateToAsync(-500, 0, 220, Easing.CubicIn);
+        vm.PassCommand.Execute(null);
+        await ShowToastAsync(isScout: false);
+        await ResetCardAsync();
+    }
+
+    private async void OnScoutClicked(object sender, EventArgs e)
+    {
+        var vm = (SwipeViewModel)BindingContext;
+        await TalentCard.TranslateToAsync(500, 0, 220, Easing.CubicIn);
+        vm.ScoutCommand.Execute(null);
+        await ShowToastAsync(isScout: true);
+        await ResetCardAsync();
+    }
