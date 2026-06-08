@@ -17,6 +17,8 @@ public class VoteViewModel : BaseViewModel
 
     public ICommand ConfirmVoteCommand { get; }
     public ICommand CancelCommand { get; }
+    public ICommand PassSwipeCommand { get; }
+    public ICommand ScoutSwipeCommand { get; }
 
     public int TalentId
     {
@@ -69,6 +71,16 @@ public class VoteViewModel : BaseViewModel
 
         ConfirmVoteCommand = new Command(async () => await ConfirmVoteAsync());
         CancelCommand = new Command(async () => await Shell.Current.GoToAsync(".."));
+        PassSwipeCommand = new Command(async () =>
+        {
+            Choice = nameof(VoteChoice.Pass);
+            await ConfirmVoteAsync();
+        });
+        ScoutSwipeCommand = new Command(async () =>
+        {
+            Choice = nameof(VoteChoice.Scout);
+            await ConfirmVoteAsync();
+        });
     }
 
     private void LoadTalent(int talentId)

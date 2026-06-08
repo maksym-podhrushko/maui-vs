@@ -21,6 +21,9 @@ namespace vote_and_scout
             //Service registration
             builder.Services.AddSingleton<MockDataService>();
 
+            builder.Services.AddTransient<SwipeViewModel>();
+            builder.Services.AddTransient<SwipePage>();
+
             builder.Services.AddTransient<ScoutPoolViewModel>();
             builder.Services.AddTransient<ScoutPoolPage>();
             builder.Services.AddTransient<RequestDetailsViewModel>();

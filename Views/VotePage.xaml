@@ -26,6 +26,11 @@
             StrokeThickness="1"
             VerticalOptions="Center">
 
+            <Border.GestureRecognizers>
+                <SwipeGestureRecognizer Direction="Left" Command="{Binding PassSwipeCommand}" />
+                <SwipeGestureRecognizer Direction="Right" Command="{Binding ScoutSwipeCommand}" />
+            </Border.GestureRecognizers>
+
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="24" />
             </Border.StrokeShape>
@@ -42,13 +47,11 @@
                         <RoundRectangle CornerRadius="28" />
                     </Border.StrokeShape>
 
-                    <Label
-                        Text="VS"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        FontSize="30"
-                        FontAttributes="Bold"
-                        TextColor="{StaticResource VsSuccessGreen}" />
+                    <Image
+                        Source="{Binding Talent.ImageUrl}"
+                        Aspect="AspectFill"
+                        WidthRequest="120"
+                        HeightRequest="120" />
                 </Border>
 
                 <VerticalStackLayout Spacing="4">

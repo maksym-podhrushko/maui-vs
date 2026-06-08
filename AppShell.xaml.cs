@@ -9,6 +9,7 @@ namespace vote_and_scout
             InitializeComponent();
 
             Routing.RegisterRoute(nameof(ScoutPoolPage), typeof(ScoutPoolPage));
+            Routing.RegisterRoute(nameof(SwipePage), typeof(SwipePage));
             Routing.RegisterRoute(nameof(RequestDetailsPage), typeof(RequestDetailsPage));
             Routing.RegisterRoute(nameof(VotePage), typeof(VotePage));
             Routing.RegisterRoute(nameof(AnalysisPage), typeof(AnalysisPage));

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.SwipePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Discover"
+    Style="{StaticResource VsContentPage}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16,8,16,16" RowSpacing="12">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="Discover" Style="{StaticResource VsPageTitle}" />
+                <Label Text="Swiss Studios · Summer '26" Style="{StaticResource VsMutedText}" />
+            </VerticalStackLayout>
+
+            <Border
+                Grid.Column="1"
+                Padding="12,6"
+                BackgroundColor="{StaticResource VsPrimaryBlue}"
+                StrokeThickness="0"
+                VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <Label
+                    Text="{Binding ProgressText}"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    TextColor="{StaticResource VsTextPrimary}" />
+            </Border>
+
+            <Button
+                Grid.Column="2"
+                Text="Review All"
+                Command="{Binding ViewAllCommand}"
+                Style="{StaticResource VsPrimaryButton}"
+                FontSize="12"
+                HeightRequest="36"
+                Padding="10,4"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Talent Card -->
+        <Border
+            x:Name="TalentCard"
+            Grid.Row="1"
+            BackgroundColor="{StaticResource VsCardSurface}"
+            Stroke="{StaticResource VsCardBorder}"
+            StrokeThickness="1"
+            IsVisible="{Binding IsNotEmpty}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24" />
+            </Border.StrokeShape>
+
+            <Grid>
+                <!-- Full-size photo -->
+                <Image
+                    Source="{Binding CurrentTalent.ImageUrl}"
+                    Aspect="AspectFill" />
+
+                <!-- Gradient overlay bottom -->
+                <Rectangle VerticalOptions="End" HeightRequest="240">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="Transparent" Offset="0.0" />
+                            <GradientStop Color="#F00F0F0F" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- SCOUT badge (top-right, visible on right swipe) -->
+                <Border
+                    x:Name="ScoutBadge"
+                    Padding="16,8"
+                    BackgroundColor="{StaticResource VsSuccessGreen}"
+                    StrokeThickness="0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="16"
+                    Opacity="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Label
+                        Text="SCOUT ✓"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        TextColor="{StaticResource VsDeepBlack}" />
+                </Border>
+
+                <!-- PASS badge (top-left, visible on left swipe) -->
+                <Border
+                    x:Name="PassBadge"
+                    Padding="16,8"
+                    BackgroundColor="{StaticResource VsWarningCoral}"
+                    StrokeThickness="0"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Start"
+                    Margin="16"
+                    Opacity="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Label
+                        Text="✕ PASS"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        TextColor="{StaticResource VsTextPrimary}" />
+                </Border>
+
+                <!-- Info overlay at bottom -->
+                <VerticalStackLayout
+                    VerticalOptions="End"
+                    Padding="20,0,20,20"
+                    Spacing="8">
+
+                    <Label
+                        Text="{Binding CurrentTalent.Name}"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource VsTextPrimary}" />
+
+                    <Label
+                        Text="{Binding CurrentTalent.Category}"
+                        FontSize="14"
+                        TextColor="{StaticResource VsTextSecondary}" />
+
+                    <HorizontalStackLayout Spacing="8">
+
+                        <Border
+                            Padding="10,5"
+                            BackgroundColor="#BB151719"
+                            StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label
+                                Text="{Binding CurrentTalent.MatchScore, StringFormat='{0}% Match'}"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </Border>
+
+                        <Border
+                            Padding="10,5"
+                            BackgroundColor="#BB151719"
+                            StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label
+                                Text="{Binding CurrentTalent.FollowersText, StringFormat='{0} Fans'}"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                TextColor="{StaticResource VsTextPrimary}" />
+                        </Border>
+
+                        <Border
+                            IsVisible="{Binding CurrentTalent.IsVerified}"
+                            Padding="10,5"
+                            BackgroundColor="#BB151719"
+                            StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label
+                                Text="✓ Verified"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </Border>
+
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+        <!-- Empty state -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Spacing="20"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            IsVisible="{Binding IsEmpty}">
+
+            <Label
+                Text="✓"
+                FontSize="72"
+                HorizontalTextAlignment="Center"
+                TextColor="{StaticResource VsSuccessGreen}" />
+
+            <Label
+                Text="All caught up!"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="{StaticResource VsTextPrimary}" />
+
+            <Label
+                Text="You've reviewed all talent requests."
+                Style="{StaticResource VsBodyText}"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                Text="View Results"
+                Command="{Binding ViewAllCommand}"
+                Style="{StaticResource VsPrimaryButton}" />
+
+            <Button
+                Text="Start Over"
+                Command="{Binding RestartCommand}"
+                Style="{StaticResource VsDangerButton}" />
+        </VerticalStackLayout>
+
+        <!-- Action buttons -->
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,Auto,*"
+            ColumnSpacing="12"
+            IsVisible="{Binding IsNotEmpty}">
+
+            <Button
+                Grid.Column="0"
+                Text="✕  Pass"
+                Command="{Binding PassCommand}"
+                Style="{StaticResource VsDangerButton}"
+                FontSize="16"
+                HeightRequest="54" />
+
+            <!-- Info / Details circle button -->
+            <Border
+                Grid.Column="1"
+                WidthRequest="54"
+                HeightRequest="54"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="27" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ViewDetailsCommand}" />
+                </Border.GestureRecognizers>
+                <Label
+                    Text="ℹ"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    TextColor="{StaticResource VsTextSecondary}" />
+            </Border>
+
+            <Button
+                Grid.Column="2"
+                Text="Scout  ✓"
+                Command="{Binding ScoutCommand}"
+                Style="{StaticResource VsSuccessButton}"
+                FontSize="16"
+                HeightRequest="54" />
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

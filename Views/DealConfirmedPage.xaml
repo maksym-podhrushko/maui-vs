@@ -70,12 +70,11 @@
                             <RoundRectangle CornerRadius="14" />
                         </Border.StrokeShape>
 
-                        <Label
-                            Text="VS"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            FontAttributes="Bold"
-                            TextColor="{StaticResource VsSuccessGreen}" />
+                        <Image
+                            Source="{Binding Talent.ImageUrl}"
+                            Aspect="AspectFill"
+                            WidthRequest="64"
+                            HeightRequest="64" />
                     </Border>
 
                     <VerticalStackLayout Grid.Column="1" Spacing="4">

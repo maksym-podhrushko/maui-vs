@@ -7,9 +7,57 @@
     Shell.BackgroundColor="{StaticResource VsDeepBlack}"
     Shell.ForegroundColor="{StaticResource VsTextPrimary}"
     Shell.TitleColor="{StaticResource VsTextPrimary}"
-    Shell.FlyoutBackgroundColor="{StaticResource VsDeepBlack}"
+    Shell.FlyoutBackgroundColor="{StaticResource VsNeutralGray}"
     Shell.NavBarHasShadow="False"
     FlyoutBehavior="Flyout">
+
+    <!-- Custom flyout header -->
+    <Shell.FlyoutHeader>
+        <Border
+            Padding="20,24,20,16"
+            BackgroundColor="{StaticResource VsCardSurface}"
+            StrokeThickness="0">
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="VS"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource VsSuccessGreen}" />
+                <Label
+                    Text="Vote &amp; Scout"
+                    FontSize="14"
+                    TextColor="{StaticResource VsTextSecondary}" />
+                <Label
+                    Text="Swiss Studios · Summer '26"
+                    FontSize="11"
+                    TextColor="{StaticResource VsTextMuted}" />
+            </VerticalStackLayout>
+        </Border>
+    </Shell.FlyoutHeader>
+
+    <!-- Custom item template so text is always visible -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Border
+                Padding="20,14"
+                BackgroundColor="Transparent"
+                StrokeThickness="0">
+                <Label
+                    Text="{Binding Title}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource VsTextPrimary}"
+                    VerticalOptions="Center" />
+            </Border>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="Discover">
+        <ShellContent
+            Title="Discover"
+            Route="SwipePage"
+            ContentTemplate="{DataTemplate views:SwipePage}" />
+    </FlyoutItem>
 
     <FlyoutItem Title="Scout Pool">
         <ShellContent

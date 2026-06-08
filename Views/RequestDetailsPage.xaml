@@ -43,13 +43,11 @@
                             <RoundRectangle CornerRadius="22" />
                         </Border.StrokeShape>
 
-                        <Label
-                            Text="VS"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            FontSize="24"
-                            FontAttributes="Bold"
-                            TextColor="{StaticResource VsSuccessGreen}" />
+                        <Image
+                            Source="{Binding Talent.ImageUrl}"
+                            Aspect="AspectFill"
+                            WidthRequest="96"
+                            HeightRequest="96" />
                     </Border>
 
                     <Label

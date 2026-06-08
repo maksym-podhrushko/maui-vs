@@ -87,12 +87,11 @@
                                 <RoundRectangle CornerRadius="12" />
                             </Border.StrokeShape>
 
-                            <Label
-                                Text="VS"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"
-                                FontAttributes="Bold"
-                                TextColor="{StaticResource VsSuccessGreen}" />
+                            <Image
+                                Source="{Binding SelectedTalent.ImageUrl}"
+                                Aspect="AspectFill"
+                                WidthRequest="56"
+                                HeightRequest="56" />
                         </Border>
 
                         <VerticalStackLayout Grid.Column="1" Spacing="3">
@@ -154,9 +153,25 @@
                                         <RoundRectangle CornerRadius="16" />
                                     </Border.StrokeShape>
 
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="12">
 
-                                        <VerticalStackLayout Spacing="3">
+                                        <Border
+                                            Grid.Column="0"
+                                            WidthRequest="40"
+                                            HeightRequest="40"
+                                            BackgroundColor="{StaticResource VsNeutralGray}"
+                                            StrokeThickness="0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="10" />
+                                            </Border.StrokeShape>
+                                            <Image
+                                                Source="{Binding ImageUrl}"
+                                                Aspect="AspectFill"
+                                                WidthRequest="40"
+                                                HeightRequest="40" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
                                             <Label
                                                 Text="{Binding Name}"
                                                 FontAttributes="Bold"
@@ -173,7 +188,7 @@
                                                 TextColor="{StaticResource VsSuccessGreen}" />
                                         </VerticalStackLayout>
 
-                                        <VerticalStackLayout Grid.Column="1" Spacing="3" HorizontalOptions="End">
+                                        <VerticalStackLayout Grid.Column="2" Spacing="3" HorizontalOptions="End">
                                             <Label
                                                 Text="{Binding ApprovalPercentage, StringFormat='{}{0}%'}"
                                                 FontAttributes="Bold"
