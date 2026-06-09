@@ -34,7 +34,7 @@ namespace vote_and_scout.Services
                 OnHoldVotes = 0,
                 IsVerified = true,
                 IsNew = true,
-                IsScouted = true,
+                IsScouted = false,
                 ImageUrl = "https://i.pravatar.cc/500?img=3",
                 Notes = "Strong visual identity and good fit for festival campaign."
             },

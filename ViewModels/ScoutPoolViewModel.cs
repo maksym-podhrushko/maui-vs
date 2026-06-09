@@ -25,7 +25,7 @@ public class ScoutPoolViewModel: BaseViewModel
 
         ShowAllCommand = new Command(LoadAll);
         ShowPendingCommand = new Command(LoadPending);
-        ShowScoutedCommand = new Command(LoadScouted);
+        ShowScoutedCommand = new Command(async () => await LoadScoutedAsync());
         
         OpenDetailsCommand = new Command<TalentRequest>(async talent => await OpenDetailsAsync(talent));
         
@@ -41,9 +41,22 @@ public class ScoutPoolViewModel: BaseViewModel
         LoadTalents(_mockDataService.GetPendingTalents());
     }
 
-    private void LoadScouted()
+    private async Task LoadScoutedAsync()
     {
-        LoadTalents(_mockDataService.GetScoutedTalents());
+        var scouted = _mockDataService.GetScoutedTalents();
+
+        if (scouted.Count == 0)
+        {
+            var msg = Uri.EscapeDataString(
+                "No talents have been scouted yet.\n" +
+                "Swipe right on a talent in Discover to scout them.");
+            var returnRoute = Uri.EscapeDataString("//ScoutPoolPage");
+            await Shell.Current.GoToAsync(
+                $"{nameof(ErrorPage)}?Title=No%20Scouted%20Talents&Message={msg}&ReturnRoute={returnRoute}");
+            return;
+        }
+
+        LoadTalents(scouted);
     }
 
     private void LoadTalents(List<TalentRequest> talents)

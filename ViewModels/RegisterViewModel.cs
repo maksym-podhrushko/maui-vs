@@ -122,8 +122,10 @@ public class RegisterViewModel : BaseViewModel
             $"Terms accepted: Yes";
 
         var encoded = Uri.EscapeDataString(summary);
+        var returnRoute = Uri.EscapeDataString("//SwipePage");
+        var buttonLabel = Uri.EscapeDataString("Go to Discover");
         await Shell.Current.GoToAsync(
-            $"{nameof(SuccessPage)}?Title=Account%20created&Message={encoded}");
+            $"{nameof(SuccessPage)}?Title=Account%20created&Message={encoded}&ReturnRoute={returnRoute}&ButtonLabel={buttonLabel}");
     }
 
     private void ClearError()

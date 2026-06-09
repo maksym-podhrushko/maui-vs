@@ -44,7 +44,7 @@
 
                     <!-- Back button -->
                     <Button
-                        Text="Back to Scout Pool"
+                        Text="{Binding ButtonLabel}"
                         Clicked="BackToPoolClicked"
                         Style="{StaticResource VsSuccessButton}" />
 
