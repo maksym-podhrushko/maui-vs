@@ -128,7 +128,9 @@ public class AnalysisViewModel : BaseViewModel
 
     private async Task ScoutTalentAsync(int talentId)
     {
-        await Shell.Current.GoToAsync($"{nameof(DealConfirmedPage)}?TalentId={talentId}");
+        // Use absolute route so DealConfirmedPage replaces the current stack
+        // and the Android back button cannot return to Analysis mid-deal.
+        await Shell.Current.GoToAsync($"//SwipePage/{nameof(DealConfirmedPage)}?TalentId={talentId}");
     }
 
     private async Task ViewDetailsAsync(int talentId)

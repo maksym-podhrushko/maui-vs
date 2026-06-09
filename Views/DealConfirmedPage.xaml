@@ -199,7 +199,7 @@
 
             <!-- Action -->
             <Button
-                Text="Back to Scout Pool"
+                Text="Back to Analysis"
                 Command="{Binding BackToPoolCommand}"
                 Style="{StaticResource VsSuccessButton}" />
 

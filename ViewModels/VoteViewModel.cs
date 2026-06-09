@@ -99,6 +99,6 @@ public class VoteViewModel : BaseViewModel
 
         _mockDataService.RegisterVote(Talent.Id, parsedChoice);
 
-        await Shell.Current.GoToAsync($"{nameof(AnalysisPage)}?TalentId={Talent.Id}");
+        await Shell.Current.GoToAsync($"//AnalysisPage?TalentId={Talent.Id}");
     }
 }

@@ -45,7 +45,7 @@ public class DealConfirmedViewModel : BaseViewModel
         _mockDataService = mockDataService;
         Title = "Deal Initiated";
 
-        BackToPoolCommand = new Command(async () => await Shell.Current.GoToAsync("//ScoutPoolPage"));
+        BackToPoolCommand = new Command(async () => await Shell.Current.GoToAsync("//AnalysisPage"));
     }
 
     private void LoadTalent(int talentId)

@@ -83,6 +83,6 @@ public class RequestDetailsViewModel : BaseViewModel
         if (Talent == null)
             return;
 
-        await Shell.Current.GoToAsync($"{nameof(DealConfirmedPage)}?TalentId={Talent.Id}");
+        await Shell.Current.GoToAsync($"//SwipePage/{nameof(DealConfirmedPage)}?TalentId={Talent.Id}");
     }
 }

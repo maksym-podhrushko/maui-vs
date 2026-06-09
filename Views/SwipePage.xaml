@@ -349,26 +349,27 @@
                         HorizontalTextAlignment="Center" />
 
                     <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
-                        <Border
+                          <Border
                             Padding="14,8"
                             BackgroundColor="{StaticResource VsNeutralGray}"
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 10">
                             <Label
-                                Text="→ Swipe right to Scout"
-                                FontSize="13"
-                                TextColor="{StaticResource VsSuccessGreen}" />
-                        </Border>
-                        <Border
-                            Padding="14,8"
-                            BackgroundColor="{StaticResource VsNeutralGray}"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 10">
-                            <Label
-                                Text="← Swipe left to Pass"
+                                Text="← Left to Pass"
                                 FontSize="13"
                                 TextColor="{StaticResource VsWarningCoral}" />
                         </Border>
+                        <Border
+                            Padding="14,8"
+                            BackgroundColor="{StaticResource VsNeutralGray}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10">
+                            <Label
+                                Text="Right to Scout →"
+                                FontSize="13"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </Border>
+
                     </HorizontalStackLayout>
 
                     <Button

@@ -150,6 +150,6 @@ public class SwipeViewModel : BaseViewModel
             .FirstOrDefault();
 
         if (top == null) return;
-        await Shell.Current.GoToAsync($"{nameof(AnalysisPage)}?TalentId={top.Id}");
+        await Shell.Current.GoToAsync($"//AnalysisPage?TalentId={top.Id}");
     }
 }
