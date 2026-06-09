@@ -7,6 +7,10 @@ public partial class SwipePage : ContentPage
     private const double SwipeThreshold = 80;
     private static bool _hasShownPopup = false;
 
+    // Track pan position manually — Android reports e.TotalX=0 at GestureStatus.Completed
+    private double _panX;
+    private double _panY;
+
     public SwipePage(SwipeViewModel viewModel)
     {
         InitializeComponent();
@@ -51,37 +55,66 @@ public partial class SwipePage : ContentPage
 
         switch (e.StatusType)
         {
+            case GestureStatus.Started:
+                _panX = 0;
+                _panY = 0;
+                break;
+
             case GestureStatus.Running:
-                TalentCard.TranslationX = e.TotalX;
-                TalentCard.Rotation = e.TotalX / 25.0;
-                ScoutBadge.Opacity = e.TotalX > 20 ? Math.Min(1.0, e.TotalX / SwipeThreshold) : 0;
-                PassBadge.Opacity = e.TotalX < -20 ? Math.Min(1.0, Math.Abs(e.TotalX) / SwipeThreshold) : 0;
+                _panX = e.TotalX;
+                _panY = e.TotalY;
+                TalentCard.TranslationX = _panX;
+                TalentCard.Rotation = _panX / 25.0;
+                ScoutBadge.Opacity = _panX > 20 ? Math.Min(1.0, _panX / SwipeThreshold) : 0;
+                PassBadge.Opacity = _panX < -20 ? Math.Min(1.0, Math.Abs(_panX) / SwipeThreshold) : 0;
                 break;
 
             case GestureStatus.Completed:
-                if (e.TotalX > SwipeThreshold)
+                var totalX = _panX;
+                var totalY = _panY;
+                _panX = 0;
+                _panY = 0;
+
+                if (totalX > SwipeThreshold)
                 {
-                    // Fly out right → Scout, then show next talent instantly
-                    await TalentCard.TranslateToAsync(500, e.TotalY * 0.5, 220, Easing.CubicIn);
-                    vm.ScoutCommand.Execute(null);
-                    await ResetCardAsync();
-                    _ = ShowToastAsync(isScout: true);
+                    await TalentCard.TranslateToAsync(500, totalY * 0.5, 200, Easing.CubicIn);
+                    await CommitVoteAsync(vm, isScout: true);
                 }
-                else if (e.TotalX < -SwipeThreshold)
+                else if (totalX < -SwipeThreshold)
                 {
-                    // Fly out left → Pass, then show next talent instantly
-                    await TalentCard.TranslateToAsync(-500, e.TotalY * 0.5, 220, Easing.CubicIn);
-                    vm.PassCommand.Execute(null);
-                    await ResetCardAsync();
-                    _ = ShowToastAsync(isScout: false);
+                    await TalentCard.TranslateToAsync(-500, totalY * 0.5, 200, Easing.CubicIn);
+                    await CommitVoteAsync(vm, isScout: false);
                 }
                 else
                 {
-                    // Not enough to trigger → snap back to the same talent
                     await SnapBackAsync();
                 }
                 break;
         }
+    }
+
+    // Hide card → advance VM (image swap while invisible) → fade in new talent
+    private async Task CommitVoteAsync(SwipeViewModel vm, bool isScout)
+    {
+        // 1. Hide instantly so the binding swap is never seen
+        TalentCard.Opacity = 0;
+        TalentCard.TranslationX = 0;
+        TalentCard.TranslationY = 0;
+        TalentCard.Rotation = 0;
+        ScoutBadge.Opacity = 0;
+        PassBadge.Opacity = 0;
+
+        // 2. Register vote and advance to next talent while card is hidden
+        if (isScout)
+            vm.ScoutCommand.Execute(null);
+        else
+            vm.PassCommand.Execute(null);
+
+        // 3. Fade in with the new talent already bound
+        await TalentCard.FadeToAsync(1, 200);
+
+        // 4. Show toast in background
+        _ = ShowToastAsync(isScout);
     }
 
     private async Task ShowToastAsync(bool isScout)
@@ -104,32 +137,17 @@ public partial class SwipePage : ContentPage
         PassBadge.Opacity = 0;
     }
 
-    private async Task ResetCardAsync()
-    {
-        TalentCard.TranslationX = 0;
-        TalentCard.TranslationY = 0;
-        TalentCard.Rotation = 0;
-        ScoutBadge.Opacity = 0;
-        PassBadge.Opacity = 0;
-        TalentCard.Opacity = 0;
-        await TalentCard.FadeToAsync(1, 250);
-    }
-
     private async void OnPassClicked(object sender, EventArgs e)
     {
         var vm = (SwipeViewModel)BindingContext;
-        await TalentCard.TranslateToAsync(-500, 0, 220, Easing.CubicIn);
-        vm.PassCommand.Execute(null);
-        await ResetCardAsync();
-        _ = ShowToastAsync(isScout: false);
+        await TalentCard.TranslateToAsync(-500, 0, 200, Easing.CubicIn);
+        await CommitVoteAsync(vm, isScout: false);
     }
 
     private async void OnScoutClicked(object sender, EventArgs e)
     {
         var vm = (SwipeViewModel)BindingContext;
-        await TalentCard.TranslateToAsync(500, 0, 220, Easing.CubicIn);
-        vm.ScoutCommand.Execute(null);
-        await ResetCardAsync();
-        _ = ShowToastAsync(isScout: true);
+        await TalentCard.TranslateToAsync(500, 0, 200, Easing.CubicIn);
+        await CommitVoteAsync(vm, isScout: true);
     }
 }

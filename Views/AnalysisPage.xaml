@@ -22,7 +22,8 @@
             <!-- Summary Stats -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
 
-                <Border Grid.Column="0" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                <Border Grid.Column="0" Padding="12" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Reviewed" Style="{StaticResource VsMutedText}" />
                         <Label
@@ -33,7 +34,8 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Grid.Column="1" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                <Border Grid.Column="1" Padding="12" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Scouted" Style="{StaticResource VsMutedText}" />
                         <Label
@@ -44,7 +46,8 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Grid.Column="2" Padding="12" BackgroundColor="{StaticResource VsCardSurface}">
+                <Border Grid.Column="2" Padding="12" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Approval" Style="{StaticResource VsMutedText}" />
                         <Label
@@ -151,7 +154,8 @@
             </Border>
 
             <!-- Ranking -->
-            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}">
+            <Border Padding="16" BackgroundColor="{StaticResource VsCardSurface}" Stroke="{StaticResource VsCardBorder}" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="22" /></Border.StrokeShape>
                 <VerticalStackLayout Spacing="12">
 
                     <Label

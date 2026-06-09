@@ -104,6 +104,7 @@ public class AnalysisViewModel : BaseViewModel
 
         var ranked = _mockDataService
             .GetTalentRequests()
+            .Where(talent => !talent.IsScouted)
             .OrderByDescending(talent => talent.ApprovalPercentage)
             .ThenByDescending(talent => talent.MatchScore)
             .ToList();

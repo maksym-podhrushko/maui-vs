@@ -1,4 +1,4 @@
-﻿using vote_and_scout.Models;
+using vote_and_scout.Models;
 
 namespace vote_and_scout.Services
 {
@@ -35,7 +35,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = true,
                 IsScouted = true,
-                ImageUrl = "https://i.pravatar.cc/150?img=3",
+                ImageUrl = "https://i.pravatar.cc/500?img=3",
                 Notes = "Strong visual identity and good fit for festival campaign."
             },
             new TalentRequest
@@ -62,7 +62,7 @@ namespace vote_and_scout.Services
                 IsVerified = false,
                 IsNew = true,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=17",
+                ImageUrl = "https://i.pravatar.cc/500?img=17",
                 Notes = "Good streetwear match, but budget is smaller."
             },
             new TalentRequest
@@ -89,7 +89,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = false,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=5",
+                ImageUrl = "https://i.pravatar.cc/500?img=5",
                 Notes = "High reach, but less edge for Swiss Studios identity."
             },
             new TalentRequest
@@ -116,7 +116,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = true,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=11",
+                ImageUrl = "https://i.pravatar.cc/500?img=11",
                 Notes = "Solid live performance reputation in Geneva."
             },
             new TalentRequest
@@ -143,7 +143,7 @@ namespace vote_and_scout.Services
                 IsVerified = false,
                 IsNew = true,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=25",
+                ImageUrl = "https://i.pravatar.cc/500?img=25",
                 Notes = "Very high engagement despite smaller audience."
             },
             new TalentRequest
@@ -170,7 +170,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = false,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=15",
+                ImageUrl = "https://i.pravatar.cc/500?img=15",
                 Notes = "Balanced audience, strong outdoor content."
             },
             new TalentRequest
@@ -197,7 +197,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = false,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=47",
+                ImageUrl = "https://i.pravatar.cc/500?img=47",
                 Notes = "Outstanding aesthetic, strong editorial portfolio."
             },
             new TalentRequest
@@ -224,7 +224,7 @@ namespace vote_and_scout.Services
                 IsVerified = true,
                 IsNew = false,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=20",
+                ImageUrl = "https://i.pravatar.cc/500?img=20",
                 Notes = "Massive reach but brand fit needs discussion."
             },
             new TalentRequest
@@ -251,7 +251,7 @@ namespace vote_and_scout.Services
                 IsVerified = false,
                 IsNew = true,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=33",
+                ImageUrl = "https://i.pravatar.cc/500?img=33",
                 Notes = "Perfect for Swiss tourism cross-promotion."
             },
             new TalentRequest
@@ -278,7 +278,7 @@ namespace vote_and_scout.Services
                 IsVerified = false,
                 IsNew = true,
                 IsScouted = false,
-                ImageUrl = "https://i.pravatar.cc/150?img=44",
+                ImageUrl = "https://i.pravatar.cc/500?img=44",
                 Notes = "Exceptionally creative, niche but highly engaged audience."
             }
             ];
