@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Login"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="22" VerticalOptions="Center">
+
+            <!-- Brand -->
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label
+                    Text="VS"
+                    FontSize="48"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource VsSuccessGreen}" />
+                <Label
+                    Text="Vote &amp; Scout"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource VsTextPrimary}" />
+                <Label
+                    Text="Sign in to continue"
+                    HorizontalTextAlignment="Center"
+                    Style="{StaticResource VsMutedText}" />
+            </VerticalStackLayout>
+
+            <!-- Form card -->
+            <Border
+                Padding="22"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="16">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Email" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding Email}"
+                            Placeholder="you@swissstudios.ch"
+                            Keyboard="Email"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Password" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding Password}"
+                            Placeholder="Your password"
+                            IsPassword="True"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <!-- Remember me switch -->
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Label
+                            Grid.Column="0"
+                            Text="Remember me"
+                            VerticalOptions="Center"
+                            Style="{StaticResource VsBodyText}" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding RememberMe}"
+                            OnColor="{StaticResource VsSuccessGreen}" />
+                    </Grid>
+
+                    <!-- Error feedback -->
+                    <Label
+                        Text="{Binding ErrorMessage}"
+                        IsVisible="{Binding HasError}"
+                        TextColor="{StaticResource VsWarningCoral}"
+                        FontSize="13" />
+
+                    <Button
+                        Text="Login"
+                        Command="{Binding LoginCommand}"
+                        Style="{StaticResource VsSuccessButton}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Register link -->
+            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label
+                    Text="No account yet?"
+                    VerticalOptions="Center"
+                    Style="{StaticResource VsMutedText}" />
+                <Button
+                    Text="Create account"
+                    Command="{Binding GoToRegisterCommand}"
+                    Style="{StaticResource VsPrimaryButton}"
+                    FontSize="13"
+                    HeightRequest="38"
+                    Padding="12,4" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

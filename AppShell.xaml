@@ -52,6 +52,17 @@
         </DataTemplate>
     </Shell.ItemTemplate>
 
+    <!-- Auth pages (startup, hidden from the flyout menu) -->
+    <ShellContent
+        Route="LoginPage"
+        FlyoutItemIsVisible="False"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <ShellContent
+        Route="RegisterPage"
+        FlyoutItemIsVisible="False"
+        ContentTemplate="{DataTemplate views:RegisterPage}" />
+
     <FlyoutItem Title="Discover">
         <ShellContent
             Title="Discover"
@@ -66,6 +77,13 @@
             ContentTemplate="{DataTemplate views:ScoutPoolPage}" />
     </FlyoutItem>
 
+    <FlyoutItem Title="Analysis">
+        <ShellContent
+            Title="Analysis"
+            Route="AnalysisPage"
+            ContentTemplate="{DataTemplate views:AnalysisPage}" />
+    </FlyoutItem>
+
     <FlyoutItem Title="Info">
         <ShellContent
             Title="Info"
@@ -78,13 +96,6 @@
             Title="FAQ"
             Route="FaqPage"
             ContentTemplate="{DataTemplate views:FaqPage}" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="New Request">
-        <ShellContent
-            Title="New Request"
-            Route="InputFormPage"
-            ContentTemplate="{DataTemplate views:InputFormPage}" />
     </FlyoutItem>
 
 </Shell>

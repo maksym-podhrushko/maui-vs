@@ -8,17 +8,19 @@ using vote_and_scout.Views;
 namespace vote_and_scout.ViewModels;
 
 [QueryProperty(nameof(TalentId), "TalentId")]
+[QueryProperty(nameof(Mode), "Mode")]
 public class RequestDetailsViewModel : BaseViewModel
 {
     private readonly MockDataService _mockDataService;
 
     private int _talentId;
     private TalentRequest? _talent;
+    private string _mode = "scout";
 
     public ObservableCollection<RatingCategory> Ratings { get; } = new();
 
-    public ICommand PassCommand { get; }
     public ICommand ScoutCommand { get; }
+    public ICommand CancelCommand { get; }
 
     public int TalentId
     {
@@ -32,6 +34,21 @@ public class RequestDetailsViewModel : BaseViewModel
         }
     }
 
+    public string Mode
+    {
+        get => _mode;
+        set
+        {
+            if (SetProperty(ref _mode, value))
+            {
+                OnPropertyChanged(nameof(ShowActions));
+            }
+        }
+    }
+
+    // Scout/Cancel buttons only shown when reached from the Analysis page.
+    public bool ShowActions => string.Equals(_mode, "scout", StringComparison.OrdinalIgnoreCase);
+
     public TalentRequest? Talent
     {
         get => _talent;
@@ -43,8 +60,8 @@ public class RequestDetailsViewModel : BaseViewModel
         _mockDataService = mockDataService;
         Title = "Request Details";
 
-        PassCommand = new Command(async () => await GoToVoteAsync(VoteChoice.Pass));
-        ScoutCommand = new Command(async () => await GoToVoteAsync(VoteChoice.Scout));
+        ScoutCommand = new Command(async () => await ScoutAsync());
+        CancelCommand = new Command(async () => await Shell.Current.GoToAsync(".."));
     }
 
     private void LoadTalent(int talentId)
@@ -61,11 +78,11 @@ public class RequestDetailsViewModel : BaseViewModel
         Ratings.Add(new RatingCategory { Name = "Brand Fit", Score = Talent.BrandFitScore });
     }
 
-    private async Task GoToVoteAsync(VoteChoice choice)
+    private async Task ScoutAsync()
     {
         if (Talent == null)
             return;
 
-        await Shell.Current.GoToAsync($"{nameof(VotePage)}?TalentId={Talent.Id}&Choice={choice}");
+        await Shell.Current.GoToAsync($"{nameof(DealConfirmedPage)}?TalentId={Talent.Id}");
     }
 }

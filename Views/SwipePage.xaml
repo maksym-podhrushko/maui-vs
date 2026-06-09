@@ -68,6 +68,27 @@
                 VerticalOptions="Center" />
         </Grid>
 
+        <!-- Stacked card behind (next talent) for depth -->
+        <Border
+            x:Name="NextCard"
+            Grid.Row="1"
+            BackgroundColor="{StaticResource VsCardSurface}"
+            Stroke="{StaticResource VsCardBorder}"
+            StrokeThickness="1"
+            Margin="14,18,14,0"
+            Scale="0.96"
+            IsVisible="{Binding HasNextTalent}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24" />
+            </Border.StrokeShape>
+            <Grid>
+                <Image
+                    Source="{Binding NextTalent.ImageUrl}"
+                    Aspect="AspectFill" />
+                <Rectangle Fill="#660F0F0F" />
+            </Grid>
+        </Border>
+
         <!-- Talent Card -->
         <Border
             x:Name="TalentCard"
@@ -231,14 +252,14 @@
                 HorizontalTextAlignment="Center" />
 
             <Button
-                Text="View Results"
-                Command="{Binding ViewAllCommand}"
-                Style="{StaticResource VsPrimaryButton}" />
+                Text="View Statistics"
+                Command="{Binding ViewResultsCommand}"
+                Style="{StaticResource VsSuccessButton}" />
 
             <Button
-                Text="Start Over"
-                Command="{Binding RestartCommand}"
-                Style="{StaticResource VsDangerButton}" />
+                Text="All Candidates"
+                Command="{Binding ViewAllCommand}"
+                Style="{StaticResource VsPrimaryButton}" />
         </VerticalStackLayout>
 
         <!-- Action buttons -->
@@ -286,6 +307,77 @@
                 FontSize="16"
                 HeightRequest="54" />
 
+        </Grid>
+
+        <!-- Welcome modal overlay (styled, shown once on first appearance) -->
+        <Grid
+            x:Name="WelcomeOverlay"
+            Grid.RowSpan="3"
+            BackgroundColor="#CC0F0F0F"
+            IsVisible="False"
+            ZIndex="20">
+
+            <Border
+                Padding="26"
+                Margin="28"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1"
+                VerticalOptions="Center"
+                HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="👋"
+                        FontSize="48"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="New Talent Requests"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource VsTextPrimary}" />
+
+                    <Label
+                        x:Name="WelcomeMessageLabel"
+                        Style="{StaticResource VsBodyText}"
+                        HorizontalTextAlignment="Center" />
+
+                    <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                        <Border
+                            Padding="14,8"
+                            BackgroundColor="{StaticResource VsNeutralGray}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10">
+                            <Label
+                                Text="→ Swipe right to Scout"
+                                FontSize="13"
+                                TextColor="{StaticResource VsSuccessGreen}" />
+                        </Border>
+                        <Border
+                            Padding="14,8"
+                            BackgroundColor="{StaticResource VsNeutralGray}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10">
+                            <Label
+                                Text="← Swipe left to Pass"
+                                FontSize="13"
+                                TextColor="{StaticResource VsWarningCoral}" />
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Button
+                        Text="Let's Go!"
+                        Clicked="OnDismissWelcomeClicked"
+                        Style="{StaticResource VsSuccessButton}" />
+
+                </VerticalStackLayout>
+            </Border>
         </Grid>
 
     </Grid>

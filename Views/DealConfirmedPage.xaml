@@ -168,6 +168,35 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Invitation sent notice -->
+            <Border
+                Padding="18"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsSuccessGreen}"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="12">
+                    <Label
+                        Text="✉"
+                        FontSize="24"
+                        TextColor="{StaticResource VsSuccessGreen}"
+                        VerticalOptions="Center" />
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label
+                            Text="Invitation has been sent"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            TextColor="{StaticResource VsSuccessGreen}" />
+                        <Label
+                            Text="The talent has been notified and will receive the cooperation brief."
+                            FontSize="12"
+                            TextColor="{StaticResource VsTextSecondary}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
             <!-- Action -->
             <Button
                 Text="Back to Scout Pool"

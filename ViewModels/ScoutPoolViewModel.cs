@@ -32,7 +32,7 @@ public class ScoutPoolViewModel: BaseViewModel
         LoadAll();
     }
 
-    public void LoadAll()
+    private void LoadAll()
     {
         LoadTalents(_mockDataService.GetTalentRequests());
     }

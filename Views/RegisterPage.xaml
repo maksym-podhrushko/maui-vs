@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="vote_and_scout.Views.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Register"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Style="{StaticResource VsContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="Create account"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource VsTextPrimary}" />
+                <Label
+                    Text="Join the Swiss Studios scouting team"
+                    Style="{StaticResource VsMutedText}" />
+            </VerticalStackLayout>
+
+            <!-- Form card -->
+            <Border
+                Padding="22"
+                BackgroundColor="{StaticResource VsCardSurface}"
+                Stroke="{StaticResource VsCardBorder}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="16">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Full name" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding FullName}"
+                            Placeholder="Jane Doe"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Email" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding Email}"
+                            Placeholder="you@swissstudios.ch"
+                            Keyboard="Email"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Password" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding Password}"
+                            Placeholder="At least 4 characters"
+                            IsPassword="True"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Confirm password" Style="{StaticResource VsMutedText}" />
+                        <Entry
+                            Text="{Binding ConfirmPassword}"
+                            Placeholder="Repeat password"
+                            IsPassword="True"
+                            Style="{StaticResource VsEntry}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Department" Style="{StaticResource VsMutedText}" />
+                        <Picker
+                            Title="Select your department"
+                            ItemsSource="{Binding Departments}"
+                            SelectedItem="{Binding Department}"
+                            Style="{StaticResource VsPicker}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Date of birth" Style="{StaticResource VsMutedText}" />
+                        <DatePicker
+                            Date="{Binding StartDate}"
+                            TextColor="{StaticResource VsTextPrimary}"
+                            BackgroundColor="{StaticResource VsNeutralGray}" />
+                    </VerticalStackLayout>
+
+                    <!-- Accept terms switch -->
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Label
+                            Grid.Column="0"
+                            Text="I accept the terms and conditions"
+                            VerticalOptions="Center"
+                            Style="{StaticResource VsBodyText}" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding AcceptTerms}"
+                            OnColor="{StaticResource VsSuccessGreen}" />
+                    </Grid>
+
+                    <!-- Error feedback -->
+                    <Label
+                        Text="{Binding ErrorMessage}"
+                        IsVisible="{Binding HasError}"
+                        TextColor="{StaticResource VsWarningCoral}"
+                        FontSize="13" />
+
+                    <Button
+                        Text="Create account"
+                        Command="{Binding RegisterCommand}"
+                        Style="{StaticResource VsSuccessButton}" />
+
+                    <Button
+                        Text="Back to login"
+                        Command="{Binding BackToLoginCommand}"
+                        Style="{StaticResource VsDangerButton}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

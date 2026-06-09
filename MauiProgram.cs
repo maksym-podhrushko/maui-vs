@@ -21,6 +21,11 @@ namespace vote_and_scout
             //Service registration
             builder.Services.AddSingleton<MockDataService>();
 
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RegisterViewModel>();
+            builder.Services.AddTransient<RegisterPage>();
+
             builder.Services.AddTransient<SwipeViewModel>();
             builder.Services.AddTransient<SwipePage>();
 
@@ -36,9 +41,6 @@ namespace vote_and_scout
             builder.Services.AddTransient<SuccessPage>();
             builder.Services.AddTransient<DealConfirmedViewModel>();
             builder.Services.AddTransient<DealConfirmedPage>();
-
-            builder.Services.AddTransient<InputFormViewModel>();
-            builder.Services.AddTransient<InputFormPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

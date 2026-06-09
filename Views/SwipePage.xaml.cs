@@ -5,6 +5,7 @@ namespace vote_and_scout.Views;
 public partial class SwipePage : ContentPage
 {
     private const double SwipeThreshold = 80;
+    private static bool _hasShownPopup = false;
 
     public SwipePage(SwipeViewModel viewModel)
     {
@@ -16,16 +17,32 @@ public partial class SwipePage : ContentPage
         TalentCard.GestureRecognizers.Add(pan);
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        // Reset card visual state when returning from any navigation
         TalentCard.TranslationX = 0;
         TalentCard.TranslationY = 0;
         TalentCard.Rotation = 0;
         TalentCard.Opacity = 1;
         ScoutBadge.Opacity = 0;
         PassBadge.Opacity = 0;
+
+        if (!_hasShownPopup)
+        {
+            _hasShownPopup = true;
+            var vm = (SwipeViewModel)BindingContext;
+            WelcomeMessageLabel.Text =
+                $"You have {vm.TotalCount} new talent requests waiting for your vote.";
+            WelcomeOverlay.Opacity = 0;
+            WelcomeOverlay.IsVisible = true;
+            await WelcomeOverlay.FadeToAsync(1, 250);
+        }
+    }
+
+    private async void OnDismissWelcomeClicked(object sender, EventArgs e)
+    {
+        await WelcomeOverlay.FadeToAsync(0, 200);
+        WelcomeOverlay.IsVisible = false;
     }
 
     private async void OnPanUpdated(object? sender, PanUpdatedEventArgs e)
@@ -44,29 +61,23 @@ public partial class SwipePage : ContentPage
             case GestureStatus.Completed:
                 if (e.TotalX > SwipeThreshold)
                 {
-                    // Fly out right → Scout
+                    // Fly out right → Scout, then show next talent instantly
                     await TalentCard.TranslateToAsync(500, e.TotalY * 0.5, 220, Easing.CubicIn);
                     vm.ScoutCommand.Execute(null);
-                    await ShowToastAsync(isScout: true);
                     await ResetCardAsync();
+                    _ = ShowToastAsync(isScout: true);
                 }
                 else if (e.TotalX < -SwipeThreshold)
                 {
-                    // Fly out left → Pass
+                    // Fly out left → Pass, then show next talent instantly
                     await TalentCard.TranslateToAsync(-500, e.TotalY * 0.5, 220, Easing.CubicIn);
                     vm.PassCommand.Execute(null);
-                    await ShowToastAsync(isScout: false);
                     await ResetCardAsync();
-                }
-                else if (Math.Abs(e.TotalX) < 10 && Math.Abs(e.TotalY) < 10)
-                {
-                    // Minimal movement = tap → go to details
-                    vm.ViewDetailsCommand.Execute(null);
-                    await SnapBackAsync();
+                    _ = ShowToastAsync(isScout: false);
                 }
                 else
                 {
-                    // Not enough to trigger → snap back
+                    // Not enough to trigger → snap back to the same talent
                     await SnapBackAsync();
                 }
                 break;
@@ -76,8 +87,8 @@ public partial class SwipePage : ContentPage
     private async Task ShowToastAsync(bool isScout)
     {
         VoteToastLabel.TextColor = isScout
-            ? Color.FromArgb("#00D084")
-            : Color.FromArgb("#FF6B6B");
+            ? (Color)Application.Current!.Resources["VsSuccessGreen"]
+            : (Color)Application.Current!.Resources["VsWarningCoral"];
         await VoteToast.FadeToAsync(1, 150);
         await Task.Delay(900);
         await VoteToast.FadeToAsync(0, 300);
@@ -109,8 +120,8 @@ public partial class SwipePage : ContentPage
         var vm = (SwipeViewModel)BindingContext;
         await TalentCard.TranslateToAsync(-500, 0, 220, Easing.CubicIn);
         vm.PassCommand.Execute(null);
-        await ShowToastAsync(isScout: false);
         await ResetCardAsync();
+        _ = ShowToastAsync(isScout: false);
     }
 
     private async void OnScoutClicked(object sender, EventArgs e)
@@ -118,6 +129,7 @@ public partial class SwipePage : ContentPage
         var vm = (SwipeViewModel)BindingContext;
         await TalentCard.TranslateToAsync(500, 0, 220, Easing.CubicIn);
         vm.ScoutCommand.Execute(null);
-        await ShowToastAsync(isScout: true);
         await ResetCardAsync();
+        _ = ShowToastAsync(isScout: true);
     }
+}

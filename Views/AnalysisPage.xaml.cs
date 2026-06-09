@@ -9,4 +9,11 @@ public partial class AnalysisPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is AnalysisViewModel vm)
+            vm.Refresh();
+    }
 }

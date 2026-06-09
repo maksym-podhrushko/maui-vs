@@ -14,11 +14,13 @@ public class AnalysisViewModel : BaseViewModel
 
     private int _talentId;
     private TalentRequest? _selectedTalent;
+    private TalentRequest? _topTalent;
 
     public ObservableCollection<TalentRequest> RankedTalents { get; } = new();
 
     public ICommand BackToPoolCommand { get; }
-    public ICommand ContinueCommand { get; }
+    public ICommand ScoutTalentCommand { get; }
+    public ICommand ViewDetailsCommand { get; }
 
     public int TalentId
     {
@@ -37,6 +39,14 @@ public class AnalysisViewModel : BaseViewModel
         get => _selectedTalent;
         set => SetProperty(ref _selectedTalent, value);
     }
+
+    public TalentRequest? TopTalent
+    {
+        get => _topTalent;
+        set => SetProperty(ref _topTalent, value);
+    }
+
+    public bool HasTopTalent => _topTalent != null;
 
     public int ReviewedCount => _mockDataService.GetTalentRequests().Sum(talent => talent.TotalVotes);
     public int ScoutedCount => _mockDataService.GetTalentRequests().Sum(talent => talent.YesVotes);
@@ -57,22 +67,22 @@ public class AnalysisViewModel : BaseViewModel
     public string AverageApprovalText => $"{AverageApproval}%";
 
     public string SelectedApprovalText =>
-        SelectedTalent == null ? "0%" : $"{SelectedTalent.ApprovalPercentage}%";
+        TopTalent == null ? "0%" : $"{TopTalent.ApprovalPercentage}%";
 
     public double SelectedApprovalProgress =>
-        SelectedTalent == null ? 0 : SelectedTalent.ApprovalPercentage / 100.0;
+        TopTalent == null ? 0 : TopTalent.ApprovalPercentage / 100.0;
 
     public string DecisionStatus =>
-        SelectedTalent == null
+        TopTalent == null
             ? "No data"
-            : SelectedTalent.ApprovalPercentage >= 80
+            : TopTalent.ApprovalPercentage >= 80
                 ? "Majority reached"
                 : "Waiting for more votes";
 
     public string SelectedVoteBreakdown =>
-           SelectedTalent == null
+           TopTalent == null
                ? "No voting data available."
-               : $"{SelectedTalent.YesVotes} Scout votes · {SelectedTalent.NoVotes} Pass votes · {SelectedTalent.OnHoldVotes} On Hold";
+               : $"{TopTalent.YesVotes} Scout votes · {TopTalent.NoVotes} Pass votes · {TopTalent.OnHoldVotes} On Hold";
 
     public AnalysisViewModel(MockDataService mockDataServîce)
     {
@@ -80,8 +90,11 @@ public class AnalysisViewModel : BaseViewModel
         Title = "Analysis";
 
         BackToPoolCommand = new Command(async () => await Shell.Current.GoToAsync("//ScoutPoolPage"));
-        ContinueCommand = new Command(async () => await ContinueAsync());
+        ScoutTalentCommand = new Command<int>(async id => await ScoutTalentAsync(id));
+        ViewDetailsCommand = new Command<int>(async id => await ViewDetailsAsync(id));
     }
+
+    public void Refresh() => LoadAnalysis(_talentId);
 
     private void LoadAnalysis(int talentId)
     {
@@ -100,31 +113,28 @@ public class AnalysisViewModel : BaseViewModel
             RankedTalents.Add(talent);
         }
 
+        TopTalent = ranked.FirstOrDefault();
+
         OnPropertyChanged(nameof(ReviewedCount));
         OnPropertyChanged(nameof(ScoutedCount));
         OnPropertyChanged(nameof(AverageApproval));
         OnPropertyChanged(nameof(AverageApprovalText));
+        OnPropertyChanged(nameof(HasTopTalent));
         OnPropertyChanged(nameof(SelectedApprovalText));
         OnPropertyChanged(nameof(SelectedApprovalProgress));
         OnPropertyChanged(nameof(DecisionStatus));
         OnPropertyChanged(nameof(SelectedVoteBreakdown));
     }
 
-    private async Task ContinueAsync()
+    private async Task ScoutTalentAsync(int talentId)
     {
-        if (SelectedTalent == null)
-            return;
-
-        if (SelectedTalent.ApprovalPercentage >= 80)
-        {
-            await Shell.Current.GoToAsync($"{nameof(DealConfirmedPage)}?TalentId={SelectedTalent.Id}");
-            return;
-        }
-
-        await Shell.Current.GoToAsync(
-            $"{nameof(ErrorPage)}?Title=No%20majority%20yet&Message=This%20talent%20has%20not%20reached%20the%20required%20approval%20level%20yet.&ReturnRoute=%2F%2FScoutPoolPage"
-        );
+        await Shell.Current.GoToAsync($"{nameof(DealConfirmedPage)}?TalentId={talentId}");
     }
 
+    private async Task ViewDetailsAsync(int talentId)
+    {
+        // Reached from Analysis → details page shows Scout/Cancel actions.
+        await Shell.Current.GoToAsync($"{nameof(RequestDetailsPage)}?TalentId={talentId}&Mode=scout");
+    }
 
 }

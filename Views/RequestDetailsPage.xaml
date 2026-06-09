@@ -145,12 +145,12 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Bottom Actions -->
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <!-- Bottom Actions (only when reached from Analysis) -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding ShowActions}">
                 <Button
                     Grid.Column="0"
-                    Text="Pass"
-                    Command="{Binding PassCommand}"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
                     Style="{StaticResource VsDangerButton}" />
 
                 <Button
